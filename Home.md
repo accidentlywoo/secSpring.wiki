@@ -73,9 +73,17 @@ web.xml
 
 ### 사용자 정의 설정파일(spring-mvc 설정) : **DispatcherServlet**
 
+```
+<servlet>
+    <servlet-name>mvc</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+  	<load-on-startup>1</load-on-startup>
+</servlet>
+```
+
 -> 기본 설정 파일명 : {context-path}-servlet.xml
 
-### 사용자 지정
+### 사용자 지정 xml명
 ```
 <servlet>
      <servlet-name>web1</servlet-name>
