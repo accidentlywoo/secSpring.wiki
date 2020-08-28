@@ -57,7 +57,7 @@ web.xml
 
 -> 기본 스프링 설정 파일명은 applicationContext.xml
 
-### 사용자 지정
+### 사용자 지정xml명
 ```
 <context-param>
   <param-name>contextConfigLocation</param-name>
@@ -70,14 +70,6 @@ web.xml
 
 ***
 
-```
-<listener>  
-  <listener-class>
-      org.springframework.web.context.ContextLoaderListener
- </listener-class>
-</listener>
-
-```
 
 ### 사용자 정의 설정파일(spring-mvc 설정) : **DispatcherServlet**
 
