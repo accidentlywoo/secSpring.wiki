@@ -25,3 +25,74 @@ Spring 이전에는?
 - 스프링 컨테이너 = 빈 팩토리
 
 - 빈 : 스프링 컨테이너에 의해 관리되는 객체
+
+## 스프링 컨테이너
+빈팩토리 = ApplicationContext = 스프링컨텍스트 = 스프링컨테이너 = 스프링엔진
+
+스프링은 웹 뿐만아니라 다양한 분야에서 사용된다.
+
+웹없는 환경에서 실습한 스프링엔진을 떠올려 보자.
+
+- ClassPathXmlApplicationContext
+- AnnotationConfigApplicationContext
+
+웹 개발을 들어가면서, Spring MVC 모듈을 추가하고
+
+- WebApplicationContext 객체 생성
+
+## 설정(XML)
+web.xml 
+
+
+### 공통 Spring 설정 피일 : **ContextLoaderListener**
+
+```
+<listener>  
+  <listener-class>
+      org.springframework.web.context.ContextLoaderListener
+ </listener-class>
+</listener>
+
+```
+
+-> 기본 스프링 설정 파일명은 applicationContext.xml
+
+### 사용자 지정
+```
+<context-param>
+  <param-name>contextConfigLocation</param-name>
+  <param-value>
+    /WEB-INF/root-context.xml
+    /WEB-INF/dao-data.xml
+  </param-value>
+</context-param>
+```
+
+***
+
+```
+<listener>  
+  <listener-class>
+      org.springframework.web.context.ContextLoaderListener
+ </listener-class>
+</listener>
+
+```
+
+### 사용자 정의 설정파일(spring-mvc 설정) : **DispatcherServlet**
+
+-> 기본 설정 파일명 : {context-path}-servlet.xml
+
+### 사용자 지정
+```
+<servlet>
+     <servlet-name>web1</servlet-name>
+     <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <init-param>
+      <param-name>contextConfigLocation</param-name>
+     <param-value>/WEB-INF/servlet-context.xml</param-value>
+    </init-param>
+   <load-on-startup>1</load-on-startup>
+</servlet> 
+
+```
