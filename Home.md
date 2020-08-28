@@ -44,7 +44,7 @@ Spring 이전에는?
 web.xml 
 
 
-### 공통 Spring 설정 피일 : **ContextLoaderListener**
+### 공통 Spring 설정 파일 : **ContextLoaderListener**
 
 ```
 <listener>  
